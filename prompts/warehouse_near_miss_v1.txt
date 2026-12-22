@@ -1,0 +1,11 @@
+# Generated from tools/scribner/kits.py, do not hand-edit.
+# Each CUSTOM PROMPT body is <=800 characters.
+# Primary line=primary product=warehouse-near-miss
+# Pack C camera_id=sdg_warehouse_cam-2 location=warehouse3 capture_type=warehouse
+# Cross-pack search: person close to a moving vehicle
+
+## scene_id=warehouse-aisle  chars=723
+This clip is official Pack C warehouse footage (sdg_warehouse_cam-2, warehouse3). Judge path safety: a person close to a moving vehicle is a near-miss; a pallet or body in a travel lane is a blocked path. Write one paragraph in this exact order: PERSON: YES, NO, or UNCLEAR; VEHICLE: forklift, truck, pallet-jack, other, or NONE; MOTION: MOVING, STOPPED, or NONE; DISTANCE: CLOSE, FAR, or NONE; PATH_CLEAR: YES or NO; NEAR_MISS: YES or NO; HAZARD: forklift-near-person, pallet-in-walkway, person-in-aisle, blocked-path, or NONE; UNCLEAR: what you cannot verify or NONE; CONFIDENCE: HIGH, MEDIUM, or LOW; then one sentence on the closest person-vehicle pair. Count only what is clearly visible; never assume a path is clear.
+
+## scene_id=person-near-vehicle  chars=588
+This clip may be highway, dashcam, street, or warehouse. Judge whether a person is close to a moving vehicle. Write one paragraph in this exact order: PERSON: YES, NO, or UNCLEAR; VEHICLE: forklift, truck, car, bus, other, or NONE; MOTION: MOVING, STOPPED, or NONE; DISTANCE: CLOSE, FAR, or NONE; PATH_CLEAR: YES or NO; NEAR_MISS: YES or NO; HAZARD: person-near-vehicle, blocked-path, or NONE; UNCLEAR: what you cannot verify or NONE; CONFIDENCE: HIGH, MEDIUM, or LOW; then one sentence on the closest person-vehicle pair. Count only what is clearly visible; never assume a path is clear.
