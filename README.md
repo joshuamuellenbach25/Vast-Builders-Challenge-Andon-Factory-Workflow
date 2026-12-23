@@ -17,7 +17,7 @@ sequenceDiagram
     O->>S: Scan
     S->>V: list clips from<br/>camera sdg_<br/>warehouse_cam-2
     V-->>S: each clip: Cosmos<br/>Reason caption,<br/>YOLO classes
-    Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or<br/>ALERT. Caption warnings<br/>send a clip to HOLD<br/>or ALERT. A 10% sample<br/>of CLEAR and ALERT<br/>goes to audit
+    Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or ALERT.<br/>Caption warnings send a clip<br/>to HOLD or ALERT. A 10% sample<br/>of CLEAR and ALERT is audited
     S-->>O: lamp per clip, line lamp:<br/>worst clip awaiting review
     O->>S: operator marks a held or<br/>audited clip CLEAR or UNSAFE
     Note over S: overrule saved with a reason,<br/>ALERT to CLEAR needs confirm.<br/>Every 10 labels or Retrain: refit<br/>model, decide every clip again
