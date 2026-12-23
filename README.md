@@ -1,24 +1,33 @@
 # Scribner
 
-Scribner is the **Primary** judged product: a Japanese-QC **安灯 andon board** on the [VAST Builders Challenge](https://github.com/vast-data/vast-builders-challenge) **Pack C** warehouse archive (`sdg_warehouse_cam-2`). Cosmos Reason captions each aisle clip. The gate is jidoka: 緑 AUTO_CLEAR, 黄 HOLD (呼び出し), 赤 AUTO_ALERT (停止). A human pulls the andon cord (UNSAFE). False CLEAR never auto-greens a red lamp.
+Scribner flags possible near misses in warehouse video. When a person gets close to a moving vehicle, the dashboard shows the clip and keeps the alert open for an operator to review.
 
-**Pitch:** Scribner puts an andon over official warehouse video. Green means the aisle is clear. Yellow calls a human. Red is a near-miss, a person close to a moving vehicle, and the line does not run until someone looks.
+[My contributions](#my-contributions) · [Screenshots](#screenshots) · [Run the local demo](#local-demo) · [Event photos](https://joshuamuellenbach.com/projects/andon-vision-system)
+
+## My contributions
+
+Bryce McGrath and I built Scribner for the [VAST Builders Challenge](https://github.com/vast-data/vast-builders-challenge). Bryce designed the board. I connected it to VAST's video search tools, merged our work and presented the demo.
+
+- [Backend changes](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow/commit/57df441f75a9647ba9fb43882fd501db2b57a7e8) added four API routes for the dashboard, suggested searches, clip metadata and questions about the footage.
+- [Operator dashboard changes](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow/commit/e6dcce8c4da33ae9cbb6586a8b0e31626c4cd11c) connected those routes to the controls on the board.
+
+We deployed Scribner on Kubernetes and used live VAST video at the event. The screenshots below show the local demo, which uses generated clips so it can run without event credentials.
 
 ## Screenshots
-
-Taken from the app's local demo mode (`SCRIBNER_MOCK=1`), which plays generated stand-in clips instead of the live Pack C footage.
 
 ![Andon board: the line is stopped on a red lamp, coverage and hold rates across the top, the current clip with its caption fields, and the review queue](docs/media/scribner-andon-board.jpg)
 
 ![Shift report: lamp counts, verified CLEAR and UNSAFE units, thresholds, and alerts by scene and variant](docs/media/scribner-shift-report.jpg)
 
-## Why this, on this stack
+## How Scribner reviews a clip
 
-The challenge thesis is *the ingest prompt decides what is searchable*. Scribner makes that prompt a **path-safety schema** (`PERSON` / `VEHICLE` / `MOTION` / `DISTANCE` / `PATH_CLEAR` / `NEAR_MISS`) for footage organizers already indexed. Scribner re-ingests the provided Pack C footage, ingests no internet video, and is not a hard-hat detector. YOLO person/vehicle **corroborates** and must **not** sole-source AUTO_CLEAR. Learning is a prior-anchored logistic regression, not a new detector.
+The challenge footage came from warehouse camera `sdg_warehouse_cam-2` in Pack C. To search for a person near a moving vehicle, the [caption prompt](prompts/warehouse_near_miss_v1.txt) asks NVIDIA Cosmos Reason about people, vehicles, motion, distance and whether the path is clear. [Scribner](tools/scribner/inspection.py) reads those fields alongside YOLO11 detections.
 
-The same schema **is** the official Architecture Reference payoff query *person close to a moving vehicle* (`SCRIBNER_PACK=cross`).
+The board shows green for a clear aisle, yellow when a clip needs review and red for a possible near miss. An operator has to clear a red alert. YOLO detections alone cannot turn the light green. Operator labels update a logistic regression model that helps decide which clips to send for review.
 
-## Quick start (mock, no VSS)
+## Local demo
+
+Run these commands from the repository root with Python 3.12 and Bash.
 
 ```bash
 python3.12 -m venv .venv
@@ -40,13 +49,13 @@ Oracle loop:
 PYTHONPATH=tools/scribner python3 scripts/simulate_reviews.py
 ```
 
-## Live (workshop VM)
+## Event deployment
+
+These steps require the workshop VM and team configuration. The [workshop guide](workshop/README.md) describes the checks and where the runner saves its reports.
 
 1. Re-ingest Pack C with the warehouse-aisle prompt (`workshop/03_reingest_one_pack_c.py`, then `workshop/04_reingest_remaining_pack_c.py`). Camera `sdg_warehouse_cam-2`.
 2. Deploy at `/app` (`workshop/07_deploy_scribner.sh`, [deploy/DEPLOY.md](deploy/DEPLOY.md)).
 3. Review HOLD units (`CLEAR` / `UNSAFE`), hit Retrain, show coverage.
-
-Scripted workshop steps with pass checks: [workshop/README.md](workshop/README.md).
 
 ## Layout
 
@@ -60,13 +69,9 @@ Scripted workshop steps with pass checks: [workshop/README.md](workshop/README.m
 | `workshop/` | Numbered workshop VM steps |
 | `deploy/DEPLOY.md` | kubectl for `/app` |
 
-## Stack named in the demo
-
-VAST S3, DataEngine and VastDB; NVIDIA Cosmos Reason (captions); Cosmos Embed1 (index); YOLO11 (person/vehicle corroboration); W&B Inference (optional prior); Cursor skills; this gate (`numpy` logistic regression). Bound to the official Builders Challenge repo only. The operator footer and `/health` carry the same stack line.
-
 ## Builders Stack usage
 
-Each tool named in the official [BUILD_DAY.md](https://github.com/vast-data/vast-builders-challenge/blob/main/BUILD_DAY.md), and where Scribner uses it. `workshop/NN` is the numbered script in [workshop/](workshop/README.md).
+The table maps tools from the [event guide](https://github.com/vast-data/vast-builders-challenge/blob/main/BUILD_DAY.md) to the code that uses them. Numbers refer to the [workshop scripts](workshop/README.md).
 
 | BUILD_DAY tool | Where Scribner uses it |
 |----------------|------------------------|
@@ -93,19 +98,16 @@ Each tool named in the official [BUILD_DAY.md](https://github.com/vast-data/vast
 | `submission` | `workshop/08` fills `SUBMISSION.md`. |
 | `ask-cosmos` | Support snippet when a health check fails; no app dependency. |
 
-Status: rows that touch VAST, the GPUs or W&B need the workshop VM and the team config. No workshop step and no `/api/stack/*` route has run against live VAST yet, so this repo reports no accuracy figures.
+The workshop runner writes live results to the VM. `SUBMISSION.md` is the event template. Its placeholders predate our deployment.
 
-## 2-minute demo
+## Two-minute walkthrough
 
-1. Problem: a person close to a moving vehicle is still a human scrubbing cameras.
-2. Andon on the Pack C clip: 緑 AUTO_CLEAR, 黄 HOLD, 赤 AUTO_ALERT. Station tower tracks this clip; line lamps track the worst open ticket.
-3. PATH_CLEAR YES vs NEAR_MISS YES (prompt = schema). A near-miss clip is a red lamp, not a search hit.
-4. Label about 15 HOLDs (`A`/`O`; O pulls the cord). Retrain. The thresholds and the coverage KPI update from those labels.
-5. Unclear-distance stays 黄. 赤灯は人なしで緑にしない.
-6. Name Pack C + the stack. Open the shift report.
+1. Open the aisle queue. Compare the current clip's light with the line status, which reflects the most serious open ticket.
+2. Check the caption for a moving vehicle and a nearby person. If distance is unclear, leave the clip on hold.
+3. Review the held clips, mark each decision and select Retrain. Open the shift report to see how the thresholds and review rate changed.
 
-Full judge script: [docs/DEMO.md](docs/DEMO.md).
+[Full event demo script](docs/DEMO.md)
 
 ## Team
 
-Built by Joshua Muellenbach and Bryce McGrath for the VAST Builders Challenge. Joshua connected Scribner to the event's video search tools, merged the parallel streams of work and presented the demo. The team's original repository is [0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow); this copy holds the final code as one snapshot.
+Joshua Muellenbach and Bryce McGrath. This personal fork preserves the event code as a snapshot. The [team repository](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow) contains the original development history.
