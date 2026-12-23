@@ -16,11 +16,11 @@ sequenceDiagram
     participant V as VAST video
     O->>S: Scan
     S->>V: list clips from<br/>sdg_warehouse_cam-2
-    V-->>S: each clip: Cosmos<br/>Reason caption,<br/>YOLO classes
-    Note over S: a logistic model scores the<br/>caption and YOLO hits:<br/>CLEAR, HOLD or ALERT.<br/>Warning signs in the caption<br/>block CLEAR. About 10% of<br/>CLEAR and ALERT clips<br/>are audited
+    V-->>S: each clip: Cosmos Reason<br/>caption, YOLO classes
+    Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or<br/>ALERT. Caption warnings<br/>block CLEAR. About 10% of<br/>CLEAR and ALERT audited
     S-->>O: lamp per clip, line lamp:<br/>worst clip awaiting review
-    O->>S: operator marks a held<br/>or audited clip<br/>CLEAR or UNSAFE
-    Note over S: an overrule is saved with<br/>a reason, ALERT to CLEAR<br/>needs a confirm.<br/>Every 10 labels or Retrain:<br/>refit model and thresholds,<br/>decide every clip again
+    O->>S: operator marks a held or<br/>audited clip CLEAR or UNSAFE
+    Note over S: overrule saved with a reason,<br/>ALERT to CLEAR needs confirm.<br/>Every 10 labels or Retrain: refit<br/>model, decide every clip again
 ```
 
 ## My contributions
