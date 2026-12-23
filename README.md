@@ -15,7 +15,7 @@ sequenceDiagram
     participant S as Server
     participant V as VAST video
     O->>S: Scan
-    S->>V: list clips from<br/>sdg_warehouse_cam-2
+    S->>V: list clips from<br/>camera sdg_<br/>warehouse_cam-2
     V-->>S: each clip: Cosmos<br/>Reason caption,<br/>YOLO classes
     Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or<br/>ALERT. Caption warnings<br/>block CLEAR. About 10% of<br/>CLEAR and ALERT audited
     S-->>O: lamp per clip, line lamp:<br/>worst clip awaiting review
