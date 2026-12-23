@@ -321,14 +321,14 @@ function renderQueue() {
     const d = (u.decision_row || {}).decision || 'HOLD';
     const p = (u.decision_row || {}).p_fail;
     const insp = u.inspection || {};
-    const hz = (insp.hazards || insp.missing || []).join(', ') || ', ';
+    const hz = (insp.hazards || insp.missing || []).join(', ');
     const active = current && current.id === u.id ? 'active' : '';
     const lamp = lampOf(d);
     return `<div class="queue-item ${active}" onclick="select('${u.id}')">
       <span class="dot ${lamp}"></span>
       <strong>${u.id}</strong> · ${u.kit_id || ''}
       <span class="chip ${d}">${d}</span>
-      <div class="hint">p_fail=${p} · ${hz}</div>
+      <div class="hint">p_fail=${p}${hz ? ' · ' + hz : ''}</div>
     </div>`;
   }).join('') || '<p class="hint">Queue empty. 正常, line is green, or every HOLD is labeled.</p>';
 }
@@ -345,7 +345,7 @@ async function select(id) {
 function yn(v) {
   if (v === true) return 'YES';
   if (v === false) return 'NO';
-  return ', ';
+  return 'n/a';
 }
 
 function renderUnit(u) {
@@ -365,8 +365,8 @@ function renderUnit(u) {
   $('schema').innerHTML = [
     chip('', 'PATH_CLEAR ' + yn(insp.path_clear)),
     chip('', 'NEAR_MISS ' + yn(insp.near_miss)),
-    chip('', 'DIST ' + (insp.distance || ', ')),
-    chip('', 'MOTION ' + (insp.motion || ', ')),
+    chip('', 'DIST ' + (insp.distance || 'n/a')),
+    chip('', 'MOTION ' + (insp.motion || 'n/a')),
     chip('', 'YOLO ' + ((u.yolo_person ? 'person ' : '') + (u.yolo_vehicle ? 'vehicle' : '') || 'none')),
   ].join('');
   $('unitMeta').innerHTML = [
@@ -377,13 +377,13 @@ function renderUnit(u) {
     kv('confidence', insp.confidence),
     kv('hazard', (insp.hazards || insp.missing || []).join(', ') || 'NONE'),
     kv('unclear', (insp.unclear || []).join(', ') || 'NONE'),
-    kv('fail-closed', d.fail_closed || ', '),
+    kv('fail-closed', d.fail_closed || 'NO'),
   ].join('');
 }
-function kv(k, v) { return `<div><span class="hint">${k}</span><div>${v ?? ', '}</div></div>`; }
+function kv(k, v) { return `<div><span class="hint">${k}</span><div>${v ?? 'n/a'}</div></div>`; }
 function chip(k, v) {
-  if (!k) return `<span class="chip HOLD">${v||', '}</span>`;
-  return `<div><span class="hint">${k}</span><div><span class="chip ${v||''}">${v||', '}</span></div></div>`;
+  if (!k) return `<span class="chip HOLD">${v||'n/a'}</span>`;
+  return `<div><span class="hint">${k}</span><div><span class="chip ${v||''}">${v||'n/a'}</span></div></div>`;
 }
 
 async function review(verdict) {
