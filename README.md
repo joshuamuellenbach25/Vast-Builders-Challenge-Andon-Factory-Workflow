@@ -46,7 +46,13 @@ The board shows green for a clear aisle, yellow when a clip needs review and red
 
 ## Local demo
 
-Run these commands from the repository root with Python 3.12 and Bash.
+Run these commands from the repository root with Python 3.12, Bash and FFmpeg.
+
+**Scribner needs FFmpeg.** The mock board draws its warehouse stand-in clips with FFmpeg
+(`tools/scribner/andon.py`), two tests decode those clips, and `workshop/05` uses it to check that
+live `/clip` bytes decode. Without it the board has no mock clips to play and those tests fail. Install
+it with `sudo apt-get install ffmpeg` (Debian, Ubuntu), `brew install ffmpeg` (macOS) or
+`winget install Gyan.FFmpeg` (Windows), then check `ffmpeg -version`.
 
 ```bash
 python3.12 -m venv .venv
@@ -61,6 +67,14 @@ export SCRIBNER_MOCK=1
 The scripts use `.venv/bin/python` when present. If port 8080 is occupied,
 run `PORT=8081 ./scripts/run_mock.sh` and open `http://127.0.0.1:8081`.
 Mock clips are generated warehouse stand-ins; live Pack C playback requires VSS credentials.
+
+`./scripts/run_adversarial.sh` runs all 149 tests. It clones the official challenge repository
+at the commit recorded in `tools/scribner/builders_stack_lock.json` and checks Scribner against it.
+GitHub Actions runs the same script on every push.
+
+To measure detection on footage Scribner has not seen, `scripts/evaluate_detection.py` scores the
+board's decisions against human labels. [eval/README.md](eval/README.md) lists the clips and
+labels a run needs.
 
 Oracle loop:
 
@@ -86,6 +100,7 @@ These steps require the workshop VM and team configuration. The [workshop guide]
 | `tools/scribner/kits.py` | Scene schema (source of truth) |
 | `prompts/warehouse_near_miss_v1.txt` | Generated ingest prompts (800 chars max) |
 | `workshop/` | Numbered workshop VM steps |
+| `eval/`, `scripts/evaluate_detection.py` | Scoring on unseen, human-labeled clips |
 | `deploy/DEPLOY.md` | kubectl for `/app` |
 
 ## Builders Stack usage

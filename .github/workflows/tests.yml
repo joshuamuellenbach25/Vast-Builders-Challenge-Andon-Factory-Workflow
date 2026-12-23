@@ -1,0 +1,24 @@
+# Runs the full test suite on every push and pull request, and on demand.
+# scripts/run_adversarial.sh clones the official challenge repo at the commit in
+# tools/scribner/builders_stack_lock.json, re-extracts the contract and runs every test.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg (mock clips and clip checks) and a font for its text overlay
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install -r tools/scribner/requirements.txt
+      - run: ./scripts/run_adversarial.sh
+      - name: The lock file must not drift from the pinned challenge commit
+        run: git diff --exit-code tools/scribner/builders_stack_lock.json
