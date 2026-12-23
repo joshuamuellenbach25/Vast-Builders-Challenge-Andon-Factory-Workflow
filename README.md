@@ -9,7 +9,7 @@ Scribner flags possible near misses in warehouse video. When a person gets close
 What happens when the operator scans the indexed clips from camera `sdg_warehouse_cam-2` in VAST and reviews them. The local demo uses generated clips instead.
 
 ```mermaid
-%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 140, "height": 50, "noteMargin": 10, "boxMargin": 6, "messageMargin": 22, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": true}}}%%
+%%{init: {"themeCSS": "* { filter: none !important; box-shadow: none !important; }", "themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 110, "height": 50, "noteMargin": 10, "boxMargin": 6, "messageMargin": 22, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": true}}}%%
 sequenceDiagram
     participant O as Andon board
     participant S as Server
