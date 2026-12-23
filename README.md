@@ -6,7 +6,7 @@ Scribner flags possible near misses in warehouse video. When a person gets close
 
 ## One scan, step by step
 
-What happens when the operator scans the live camera feed and reviews the clips.
+What happens when the operator scans the indexed clips from camera `sdg_warehouse_cam-2` in VAST and reviews them. The local demo uses generated clips instead.
 
 ```mermaid
 %%{init: {"themeVariables": {"noteBkgColor": "#fff8c5", "noteBorderColor": "#9a6700", "noteTextColor": "#000000"}, "sequence": {"actorFontSize": 18, "messageFontSize": 18, "noteFontSize": 18, "actorMargin": 40, "width": 140, "height": 50, "noteMargin": 10, "boxMargin": 6, "messageMargin": 22, "diagramMarginX": 20, "diagramMarginY": 10, "mirrorActors": false}}}%%
@@ -17,10 +17,10 @@ sequenceDiagram
     O->>S: Scan
     S->>V: list clips from<br/>sdg_warehouse_cam-2
     V-->>S: each clip: Cosmos<br/>Reason caption,<br/>YOLO classes
-    Note over S: a logistic model scores the<br/>caption and YOLO hits:<br/>CLEAR, HOLD or ALERT.<br/>Warning signs in the caption<br/>block CLEAR. 10% of CLEAR<br/>and ALERT clips audited
+    Note over S: a logistic model scores the<br/>caption and YOLO hits:<br/>CLEAR, HOLD or ALERT.<br/>Warning signs in the caption<br/>block CLEAR. About 10% of<br/>CLEAR and ALERT clips<br/>are audited
     S-->>O: lamp per clip, line lamp:<br/>worst clip awaiting review
     O->>S: operator marks a held<br/>or audited clip<br/>CLEAR or UNSAFE
-    Note over S: overruling needs a reason,<br/>ALERT to CLEAR a confirm.<br/>Every 10 labels or Retrain:<br/>refit model and thresholds,<br/>decide every clip again
+    Note over S: an overrule is saved with<br/>a reason, ALERT to CLEAR<br/>needs a confirm.<br/>Every 10 labels or Retrain:<br/>refit model and thresholds,<br/>decide every clip again
 ```
 
 ## My contributions
