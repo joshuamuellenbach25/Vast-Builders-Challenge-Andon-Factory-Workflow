@@ -17,7 +17,7 @@ sequenceDiagram
     O->>S: Scan
     S->>V: list clips from<br/>camera sdg_<br/>warehouse_cam-2
     V-->>S: each clip: Cosmos<br/>Reason caption,<br/>YOLO classes
-    Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or<br/>ALERT. Caption warnings<br/>send a clip to HOLD<br/>or ALERT. About 10% of<br/>CLEAR and ALERT audited
+    Note over S: a logistic model on caption<br/>and YOLO: CLEAR, HOLD or<br/>ALERT. Caption warnings<br/>send a clip to HOLD<br/>or ALERT. A 10% sample<br/>of CLEAR and ALERT<br/>goes to audit
     S-->>O: lamp per clip, line lamp:<br/>worst clip awaiting review
     O->>S: operator marks a held or<br/>audited clip CLEAR or UNSAFE
     Note over S: overrule saved with a reason,<br/>ALERT to CLEAR needs confirm.<br/>Every 10 labels or Retrain: refit<br/>model, decide every clip again
@@ -116,7 +116,7 @@ The table maps tools from the [event guide](https://github.com/vast-data/vast-bu
 | Cosmos Embed | Indexes the segments that the live scan searches; `workshop/06` checks health and a 256-value embedding. |
 | YOLO | Person and vehicle detections corroborate the caption and never sole-source AUTO_CLEAR; `workshop/06` runs inference on a Pack C clip. |
 | W&B Serverless Inference | Optional prior in `tools/scribner/llm.py`, clamped on near-miss; retrain runs log through `tools/scribner/tracking.py`; `workshop/06` checks both. |
-| Cursor | Coding agent on the workshop VM, driven by the official skills in `~/vast-builders-challenge/.cursor/skills`. |
+| Cursor | Coding agent on the workshop VM, running the official skills in `~/vast-builders-challenge/.cursor/skills`. |
 | Video Search & Summary UI | Not called by the app; `workshop/02` reads the same Explore inventory through the API. |
 | `reingest-chunk` | `workshop/03`: one complete Pack C chunk first, then a caption-field check. |
 | `reingest-videos` | `workshop/04`: the remaining Pack C clips, one job at a time. |

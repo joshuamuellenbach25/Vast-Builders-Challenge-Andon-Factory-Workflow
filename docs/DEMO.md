@@ -25,7 +25,7 @@ Point at the three line lamps: 正常 CLEAR (green, run), 呼び出し HOLD (yel
 Open a unit with `PATH_CLEAR: YES`, then one with `NEAR_MISS: YES`, in the schema panel. "The ingest prompt asks Cosmos Reason for these fields, so the caption is the inspection record. A near-miss clip is a red lamp, not a search hit."
 
 **0:55 to 1:25. Review.**
-Label about eight queued units: `A` for a clear aisle, `O` for a near-miss (the andon cord), `N` to move on. Point at the hint under the buttons: changing an AUTO_ALERT to CLEAR needs a confirm. "Red never goes green without a person."
+Label eight queued units: `A` for a clear aisle, `O` for a near-miss (the andon cord), `N` to move on. Point at the hint under the buttons: changing an AUTO_ALERT to CLEAR needs a confirm. "Red never goes green without a person."
 
 **1:25 to 1:40. Retrain.**
 Click **Retrain**. "The labels refit a small logistic regression anchored to the Cosmos caption prior, then re-derive the CLEAR and ALERT thresholds." Read the KPI row as it stands after the refit. A clip with an UNCLEAR field never auto-clears.

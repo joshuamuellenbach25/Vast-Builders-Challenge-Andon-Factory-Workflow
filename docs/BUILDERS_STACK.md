@@ -12,7 +12,7 @@ export BUILDERS_CHALLENGE_DIR=/tmp/vast-builders-challenge
 ./scripts/run_adversarial.sh
 ```
 
-## What we may use
+## What the challenge allows
 
 | Piece | Names / routes | Skill |
 |-------|----------------|--------|
