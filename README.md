@@ -30,7 +30,7 @@ Bryce McGrath and I built Scribner for the [VAST Builders Challenge](https://git
 - [Backend changes](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow/commit/57df441f75a9647ba9fb43882fd501db2b57a7e8) added four API routes for the dashboard, suggested searches, clip metadata and questions about the footage.
 - [Operator dashboard changes](https://github.com/0-Scribner/Vast-Builders-Challenge-Andon-Factory-Workflow/commit/e6dcce8c4da33ae9cbb6586a8b0e31626c4cd11c) connected those routes to the controls on the board.
 
-We deployed Scribner on Kubernetes and used live VAST video at the event. The screenshots below show the local demo, which plays generated warehouse clips.
+I deployed Scribner on Kubernetes and ran it on live VAST video at the event. The screenshots below show the local demo, which plays generated warehouse clips.
 
 ## Screenshots
 
