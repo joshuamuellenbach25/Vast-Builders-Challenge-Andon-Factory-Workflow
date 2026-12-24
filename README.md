@@ -114,7 +114,7 @@ The table maps tools from the [event guide](https://github.com/vast-data/vast-bu
 | VAST DataBase (VastDB) | `workshop/09` reads it directly with `vastdb-read`. The app stays on HTTP. |
 | Cosmos Reason | Captions each segment from `prompts/warehouse_near_miss_v1.txt`; `tools/scribner/inspection.py` parses the fields; `workshop/06` checks health and a non-empty completion. |
 | Cosmos Embed | Indexes the segments that the live scan searches; `workshop/06` checks health and a 256-value embedding. |
-| YOLO | Person and vehicle detections corroborate the caption and never sole-source AUTO_CLEAR; `workshop/06` runs inference on a Pack C clip. |
+| YOLO | Person and vehicle detections corroborate the caption, and AUTO_CLEAR requires the Cosmos caption; `workshop/06` runs inference on a Pack C clip. |
 | W&B Serverless Inference | Optional prior in `tools/scribner/llm.py`, clamped on near-miss; retrain runs log through `tools/scribner/tracking.py`; `workshop/06` checks both. |
 | Cursor | Coding agent on the workshop VM, running the official skills in `~/vast-builders-challenge/.cursor/skills`. |
 | Video Search & Summary UI | Not called by the app; `workshop/02` reads the same Explore inventory through the API. |
@@ -132,7 +132,7 @@ The table maps tools from the [event guide](https://github.com/vast-data/vast-bu
 | `submission` | `workshop/08` fills `SUBMISSION.md`. |
 | `ask-cosmos` | Support snippet when a health check fails; no app dependency. |
 
-The workshop runner writes live results to the VM. `SUBMISSION.md` is the event template. Its placeholders predate our deployment.
+The workshop runner writes live results to the VM. `SUBMISSION.md` is the event template.
 
 ## Two-minute walkthrough
 

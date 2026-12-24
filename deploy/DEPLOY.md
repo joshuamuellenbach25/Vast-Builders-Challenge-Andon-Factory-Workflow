@@ -27,7 +27,7 @@ Never `echo` the sourced file.
 
 ## 2. ConfigMap (code)
 
-Exclude tests to stay under ~1 MiB:
+Exclude tests to stay under the 1 MiB ConfigMap limit:
 
 ```bash
 # copy a slim tree
